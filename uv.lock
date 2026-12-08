@@ -5112,7 +5112,7 @@ dependencies = [
 [[package]]
 name = "sdss-solara"
 version = "0.2.1.dev0"
-source = { git = "https://github.com/sdss/sdss_solara?rev=main#3f96145b1c85396feac9a18159e083c872382199" }
+source = { git = "https://github.com/sdss/sdss_solara?rev=main#28593e6c66457a47cc483548cdbec81d92fff4ad" }
 dependencies = [
     { name = "jdaviz", marker = "sys_platform != 'win32'" },
     { name = "markdown", marker = "sys_platform != 'win32'" },
@@ -5237,7 +5237,7 @@ dev = [
 
 [[package]]
 name = "sdssdb"
-version = "1.1.1"
+version = "1.1.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' and sys_platform != 'win32'" },
@@ -5250,9 +5250,9 @@ dependencies = [
     { name = "six", marker = "sys_platform != 'win32'" },
     { name = "sqlalchemy", marker = "sys_platform != 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f4/40/1754d39949d42fcd5a35a95455b03cc0df8844c807df9ea71fd09b238d6c/sdssdb-1.1.1.tar.gz", hash = "sha256:df86f592f05b7f186e74cf68bd4f52f4491a69c976f967ec2d5661deda522b16", size = 177881, upload-time = "2026-06-02T14:34:49.713Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/69/94/ac1fd6bfcb97661b5515fa5ae33ac16ab521599200c4e7047e251615d4ea/sdssdb-1.1.3.tar.gz", hash = "sha256:0eb5c9aecf2d0c3b5a92bc61d6745d097a31b6b901dea9932ef49eaec4d52ef0", size = 184387, upload-time = "2026-10-15T15:59:26.697Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ff/b5/b32dad30ceb07e810cc85065c1ae914772fb29309a06e4253f0df6e3d344/sdssdb-1.1.1-py3-none-any.whl", hash = "sha256:97108092494354903d4ac164306c79da44317517a5d9aa03f30ff4d0ec265dcd", size = 207987, upload-time = "2026-06-02T14:34:48.208Z" },
+    { url = "https://files.pythonhosted.org/packages/41/2a/be4795d09f1b50a3fdb18094cb867e9f2c52f062038f644f7c23e88fd873/sdssdb-1.1.3-py3-none-any.whl", hash = "sha256:c98795b49eb5ce2d431d25b83746f210c6abe8c89fdcbf21ee93bbbb5facd227", size = 210131, upload-time = "2026-10-15T15:59:25.16Z" },
 ]
 
 [[package]]
@@ -5537,7 +5537,7 @@ wheels = [
 
 [[package]]
 name = "specutils"
-version = "2.4.0"
+version = "2.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asdf", marker = "sys_platform != 'win32'" },
@@ -5550,9 +5550,9 @@ dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' and sys_platform != 'win32'" },
     { name = "scipy", version = "1.18.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and sys_platform != 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3b/9a/289d4801be98d932b4240a48741eef3a7e99f1a47fa659e6932bc788e12b/specutils-2.4.0.tar.gz", hash = "sha256:dbe2ac787cbee92d75d705bf93c3695578fd0505fae619c59e0f4ca0a6d4508c", size = 6952318, upload-time = "2026-06-01T12:45:06.095Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/16/56/9234e79c204343292390284300d70b7b8a4b56a14514c4d93125975a4470/specutils-2.5.0.tar.gz", hash = "sha256:c682a8a20c7ec9bfc7a48c1a48c5cf346a401dfe016d84f277c3d7a9d01514e9", size = 6968238, upload-time = "2026-11-30T15:25:18.527Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/86/03/ae9b4b36a9a630a0b6b25493d2164708981474b50f5bdf21f2c6884cb8dd/specutils-2.4.0-py3-none-any.whl", hash = "sha256:978561edc8611e4271223a4853e16b6378c160bbe27c5b2d6bf7645ce5c8b0a6", size = 4950146, upload-time = "2026-06-01T12:45:04.355Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/71/0b24f32b7434f9711eff261dc4ceeec3c210852b6979f97f4b307991ff11/specutils-2.5.0-py3-none-any.whl", hash = "sha256:400792699acaa464cafe72a87d274e6de29464f5508052d9991bb8b5b595cb7f", size = 4956123, upload-time = "2026-11-30T15:25:16.483Z" },
 ]
 
 [[package]]
