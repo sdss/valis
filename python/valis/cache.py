@@ -18,7 +18,7 @@ import hashlib
 import json
 import logging
 import re
-import orjson
+import meteorjson as orjson
 from contextlib import asynccontextmanager
 from functools import wraps
 from inspect import Parameter, isawaitable, iscoroutinefunction

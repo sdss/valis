@@ -7,7 +7,7 @@ from typing import Annotated, Any, List, Optional, Tuple, Union
 
 import astropy.units as u
 import httpx
-import orjson
+import meteorjson as orjson
 from astropy.coordinates import SkyCoord
 from astroquery.simbad import Simbad
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
