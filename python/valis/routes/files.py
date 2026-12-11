@@ -11,7 +11,7 @@ from io import StringIO
 from typing import Annotated, Any, Callable, Dict, List, Optional, Type, Union
 
 import numpy as np
-import orjson
+import meteorjson as orjson
 from astropy.io import fits
 from astropy.table import Table
 from fastapi import APIRouter, Depends, HTTPException, Path, Query

@@ -3,7 +3,7 @@
 # -*- coding: utf-8 -*-
 #
 
-import orjson
+import meteorjson as orjson
 import os
 import pathlib
 import re
