@@ -68,16 +68,25 @@ async def header(filename: str = Depends(get_filepath), ext: Ext = 0) -> dict:
         yield hdu[ext].header
 
 
+def to_native(arr: np.ndarray) -> np.ndarray:
+    """Convert an array to native byteorder and C-contiguous memory
+
+    Required for orjson/meteorjson numpy serialization. FITS data is big-endian,
+    and table columns are strided views into the record array.
+    """
+    return np.ascontiguousarray(arr, dtype=arr.dtype.newbyteorder("="))
+
+
 async def get_ext(filename: str = Depends(get_filepath), ext: Ext = 0):
     """Dependency to get a FITS data, header"""
     with fits.open(filename) as hdu:
         data = hdu[ext].data
-        # orjson 3.10.1 raises on non-native endianness; need to manually deal with it
-        if ext not in (0, "PRIMARY") and data.dtype.byteorder in (">", "<"):
-            data.dtype = data.dtype.newbyteorder("=")
-        # convert binary table data into a dictionary
-        if not hdu[ext].is_image:
-            data = dict(zip(hdu[ext].data.columns.names, zip(*hdu[ext].data)))
+        if data is not None:
+            if hdu[ext].is_image:
+                data = to_native(data)
+            else:
+                # convert binary table data into a dictionary of columns
+                data = {name: to_native(data[name]) for name in data.columns.names}
         yield data, hdu[ext].header
 
 
@@ -88,26 +97,18 @@ def stream_bytes(data):
 
 # image hdu
 def stream_image_json(data):
-    if data.dtype.byteorder in (">", "<"):
-        data.dtype = data.dtype.newbyteorder("=")
-    yield orjson.dumps(data, option=orjson.OPT_SERIALIZE_NUMPY, default=npdefault)
+    yield orjson.dumps(to_native(data), option=orjson.OPT_SERIALIZE_NUMPY, default=npdefault)
 
 
 # imagehdu
 def stream_image_csv(data):
     ii = StringIO()
     if "float" in data.dtype.name:
-        p = np.finfo(data.dtype).precision
-    fmap = {
-        "int16": "%d",
-        "int32": "%d",
-        "int64": "%d",
-        "float16": f"%.{p + 1}f",
-        "float32": f"%.{p + 1}f",
-        "float64": f"%.{p + 1}f",
-        "str": "%s",
-    }
-    fmt = fmap.get(data.dtype.name, "%s")
+        fmt = f"%.{np.finfo(data.dtype).precision + 1}f"
+    elif "int" in data.dtype.name:
+        fmt = "%d"
+    else:
+        fmt = "%s"
     np.savetxt(ii, data, delimiter=",", fmt=fmt)
     yield ii.getvalue()
 
@@ -164,9 +165,11 @@ def npdefault(obj):
 
     """
     if isinstance(obj, np.ndarray):
-        if obj.dtype.type == np.str_:
-            # for numpy string arrays
-            return obj.tolist()
+        if obj.dtype.type == np.bytes_:
+            # for FITS character columns
+            return np.char.decode(obj).tolist()
+        # string/object arrays, or non-native/non-contiguous arrays
+        return obj.tolist()
     elif isinstance(obj, bytes):
         return obj.decode()
     raise TypeError
@@ -286,7 +289,6 @@ class Files(Base):
         """Return file data content to the client"""
         # extract the FITS data
         data, hdr = fitsext
-        print(data, type(data))
         # return a response
         results = {"header": dict(hdr.items()) if header else None, "data": data}
         return ORJSONResponseCustom(content=results, option=orjson.OPT_SERIALIZE_NUMPY, default=npdefault)

@@ -62,7 +62,7 @@ def test_file_header(client, testfile, ext, exp):
 
 expdata = {
     0: None,
-    1: [3.03865e-319, 3.03865e-319, 3.03865e-319, 3.03865e-319, 3.03865e-319],
+    1: [1.0, 1.0, 1.0, 1.0, 1.0],
     2: {
         "object": [
             "a",
@@ -99,7 +99,7 @@ def test_file_stream(client, testfile, format):
     assert response.status_code == 200
     if format == "json":
         data = response.json()
-        assert data[0] == [3.03865e-319, 3.03865e-319, 3.03865e-319, 3.03865e-319, 3.03865e-319]
+        assert data[0] == [1.0, 1.0, 1.0, 1.0, 1.0]
     elif format == "csv":
         data = response.content
         assert (

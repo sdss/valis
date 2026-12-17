@@ -91,6 +91,11 @@ def extract_data(product: str, filepath: str, multispec: Union[int, str] = None)
         for param, info in prod["parameters"].items():
             extension = multispec or info["extension"]
             if info["type"] == "table":
+                # skip columns not present in all file versions, e.g. MODEL in older specLite
+                names = {n.lower() for n in hdulist[extension].columns.names}
+                if info["column"].lower() not in names:
+                    continue
+
                 # get the table data
                 vals = hdulist[extension].data[info["column"]]
 
@@ -122,11 +127,12 @@ def extract_data(product: str, filepath: str, multispec: Union[int, str] = None)
             else:
                 data[param] = hdulist[extension].data
 
-        # set dtype byteorder to the native
+        # convert to native byteorder and C-contiguous memory, required for
+        # numpy serialization; FITS data is big-endian and table columns are strided
         for key, val in data.items():
             if key == "header":
                 continue
-            data[key] = val.view(val.dtype.newbyteorder("="))
+            data[key] = np.ascontiguousarray(val, dtype=val.dtype.newbyteorder("="))
 
         return data
 

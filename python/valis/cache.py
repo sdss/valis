@@ -19,6 +19,7 @@ import json
 import logging
 import re
 import meteorjson as orjson
+import numpy as np
 from contextlib import asynccontextmanager
 from functools import wraps
 from inspect import Parameter, isawaitable, iscoroutinefunction
@@ -83,6 +84,10 @@ def bdefault(obj):
     elif isinstance(obj, decimal.Decimal):
         # same as default pydantic
         return str(obj)
+    elif isinstance(obj, np.ndarray):
+        # fallback for arrays not natively serializable, e.g. non-contiguous,
+        # non-native byteorder, or object/string dtypes
+        return obj.tolist()
     raise TypeError
 
 
