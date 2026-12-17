@@ -91,6 +91,11 @@ def extract_data(product: str, filepath: str, multispec: Union[int, str] = None)
         for param, info in prod["parameters"].items():
             extension = multispec or info["extension"]
             if info["type"] == "table":
+                # skip columns not present in all file versions, e.g. MODEL in older specLite
+                names = {n.lower() for n in hdulist[extension].columns.names}
+                if info["column"].lower() not in names:
+                    continue
+
                 # get the table data
                 vals = hdulist[extension].data[info["column"]]
 
